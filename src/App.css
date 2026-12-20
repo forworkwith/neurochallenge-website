@@ -353,3 +353,43 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Phase 1 — clearer product story and report-first experience */
+.hero-layout {
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: clamp(30px, 4vw, 58px);
+  min-height: 610px;
+  padding-block: 62px 68px;
+}
+.hero-copy h1 {
+  max-width: 590px;
+  font-size: clamp(2.65rem, 4.65vw, 4.15rem);
+  line-height: 1.06;
+}
+.hero-description { max-width: 490px; font-size: 15px; line-height: 1.75; }
+.hero-product-visual { padding: 8px 0 26px; }
+.product-visual-frame {
+  border-color: rgba(255,255,255,.32);
+  border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(0,12,25,.27);
+}
+.product-visual-topbar { min-height: 36px; font-size: 8px; }
+.product-visual-caption { font-size: 10px; }
+.hero-bottom-line { display: none; }
+.outputs-section { padding-block: 96px; }
+.heatmap-section { padding-block: 88px; }
+.workflow-section { padding-block: 88px; }
+.platform-section { padding-block: 88px; }
+
+@media (max-width: 1024px) {
+  .hero-layout { min-height: 570px; gap: 28px; }
+  .hero-copy h1 { font-size: clamp(2.45rem, 5vw, 3.55rem); }
+}
+@media (max-width: 760px) {
+  .hero-layout { min-height: auto; padding-block: 58px 54px; }
+  .hero-copy h1 { font-size: clamp(2.55rem, 10vw, 3.65rem); }
+  .hero-product-visual { padding: 0 0 8px; }
+  .product-visual-caption { flex-wrap: wrap; font-size: 9px; }
+  .outputs-section, .heatmap-section, .workflow-section, .platform-section { padding-block: 68px; }
+}
