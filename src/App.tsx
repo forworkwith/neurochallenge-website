@@ -276,6 +276,91 @@ function Workflow() {
   )
 }
 
+
+function HeatmapDemo() {
+  return (
+    <section className="section heatmap-section" id="heatmap-demo">
+      <div className="container heatmap-layout">
+        <div className="heatmap-copy">
+          <span className="section-eyebrow">SEE A SESSION OUTPUT</span>
+          <h2>Watch visual attention take shape.</h2>
+          <p>
+            This original demonstration shows a heatmap developing over packaging stimuli during a
+            research session. It is a visual example of how gaze data can be reviewed—not a
+            population-level conclusion or a purchase-intent score.
+          </p>
+          <div className="heatmap-points">
+            <span><Eye size={17} /> Visual attention over stimuli</span>
+            <span><Activity size={17} /> Session-based review</span>
+          </div>
+          <a className="text-link" href="#outputs">Explore the sample reports <ArrowRight size={17} /></a>
+        </div>
+        <div className="heatmap-video-card">
+          <div className="video-card-heading">
+            <span><i /> ORIGINAL HEATMAP DEMONSTRATION</span>
+            <span>MP4 · supplied sample</span>
+          </div>
+          <video controls playsInline preload="metadata" aria-label="Original NeuroChallenge eye-tracking heatmap demonstration on packaging stimuli">
+            <source src="/assets/heatmap-demo.mp4" type="video/mp4" />
+            Your browser does not support embedded video.
+          </video>
+          <p>Original demonstration footage supplied for the NeuroChallenge website.</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Outputs() {
+  return (
+    <section className="section outputs-section" id="outputs">
+      <div className="container">
+        <SectionHeading
+          eyebrow="EXPLORE REAL OUTPUTS"
+          title="See the reports—not just a feature list."
+          description="Open the supplied sample files to inspect the actual report structure, charts, session summaries and exported data."
+        />
+        <div className="output-report-grid">
+          <article className="output-report-card output-report-featured">
+            <div className="output-report-icon"><FileText size={22} /></div>
+            <span className="output-report-type">EEG REPORT</span>
+            <h3>EEG assessment report</h3>
+            <p>Includes assessment information, EEG scores, attention stability, meditation depth, trend charts, emotional-state views and saved analytical notes.</p>
+            <a href="/reports/eeg-assessment-report.html" target="_blank" rel="noreferrer">Open original report <ExternalLink size={16} /></a>
+          </article>
+          <article className="output-report-card">
+            <div className="output-report-icon"><Layers3 size={22} /></div>
+            <span className="output-report-type">COMBINED EEG + ET</span>
+            <h3>Combined session report</h3>
+            <p>A supplied combined EEG and eye-tracking report. Review the original study context, findings and the report’s own interpretation boundaries.</p>
+            <a href="/reports/combined-eeg-et-report.html" target="_blank" rel="noreferrer">Open original report <ExternalLink size={16} /></a>
+          </article>
+          <article className="output-report-card">
+            <div className="output-report-icon"><Eye size={22} /></div>
+            <span className="output-report-type">VISUAL ANALYSIS</span>
+            <h3>Visual combined report</h3>
+            <p>A second supplied report with visual analysis. The source file is preserved and assembled in the browser from its original text segments.</p>
+            <a href="/reports/combined-eeg-et-visual-report.html" target="_blank" rel="noreferrer">Open original report <ExternalLink size={16} /></a>
+          </article>
+        </div>
+        <div className="output-data-strip">
+          <div className="output-data-icon"><Download size={19} /></div>
+          <div>
+            <strong>Raw assessment data</strong>
+            <p>Download the supplied CSV export for a closer look at the recorded session data.</p>
+          </div>
+          <a href="/reports/assessment-data.csv" download>Download CSV <ArrowRight size={16} /></a>
+        </div>
+        <p className="outputs-integrity-note">
+          These are original sample files supplied by the NeuroChallenge team. Report contents are
+          not rewritten for this website; participant and session details remain as present in the
+          source files.
+        </p>
+      </div>
+    </section>
+  )
+}
+
 function Applications() {
   return (
     <section className="section applications-section" id="applications">
@@ -420,6 +505,8 @@ function App() {
         <Hero />
         <IntroStrip />
         <Platform />
+        <HeatmapDemo />
+        <Outputs />
         <Workflow />
         <Applications />
         <Evidence />
