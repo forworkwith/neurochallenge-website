@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react'
 import './App.css'
+import ReportExplorer from './components/ReportExplorer'
 
 const capabilities = [
   {
@@ -139,7 +140,7 @@ function Header() {
           <a href="#platform" onClick={closeMenu}>Platform</a>
           <a href="#workflow" onClick={closeMenu}>How it works</a>
           <a href="#applications" onClick={closeMenu}>Applications</a>
-          <a href="#outputs" onClick={closeMenu}>Sample outputs</a>
+          <a href="#outputs" onClick={closeMenu}>Reports</a>
           <a href="#faq" onClick={closeMenu}>FAQ</a>
           <a className="nav-cta" href="#contact" onClick={closeMenu}>
             Request a demo <ArrowRight size={16} />
@@ -176,10 +177,10 @@ function Hero() {
       <div className="container hero-layout">
         <div className="hero-copy">
           <div className="hero-kicker"><span /> COGNITIVE & BEHAVIORAL ANALYTICS</div>
-          <h1>Understand human responses <em>beyond what people say.</em></h1>
+          <h1>See what people look at. <em>Explore how they respond.</em></h1>
           <p className="hero-description">
-            Bring EEG-derived indicators and visual attention into one research workflow.
-            Collect session data, explore visual outputs and create AI-assisted analytical reports.
+            Bring webcam-based visual attention and EEG-derived indicators into a research workflow.
+            Review session outputs through visualizations, playback, data exports and AI-assisted reports.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#contact">Request a demo <ArrowRight size={18} /></a>
@@ -311,53 +312,7 @@ function HeatmapDemo() {
 }
 
 function Outputs() {
-  return (
-    <section className="section outputs-section" id="outputs">
-      <div className="container">
-        <SectionHeading
-          eyebrow="EXPLORE REAL OUTPUTS"
-          title="See the reports—not just a feature list."
-          description="Open the supplied sample files to inspect the actual report structure, charts, session summaries and exported data."
-        />
-        <div className="output-report-grid">
-          <article className="output-report-card output-report-featured">
-            <div className="output-report-icon"><FileText size={22} /></div>
-            <span className="output-report-type">EEG REPORT</span>
-            <h3>EEG assessment report</h3>
-            <p>Includes assessment information, EEG scores, attention stability, meditation depth, trend charts, emotional-state views and saved analytical notes.</p>
-            <a href="/reports/eeg-assessment-report.html" target="_blank" rel="noreferrer">Open original report <ExternalLink size={16} /></a>
-          </article>
-          <article className="output-report-card">
-            <div className="output-report-icon"><Layers3 size={22} /></div>
-            <span className="output-report-type">COMBINED EEG + ET</span>
-            <h3>Combined session report</h3>
-            <p>A supplied combined EEG and eye-tracking report. Review the original study context, findings and the report’s own interpretation boundaries.</p>
-            <a href="/reports/combined-eeg-et-report.html" target="_blank" rel="noreferrer">Open original report <ExternalLink size={16} /></a>
-          </article>
-          <article className="output-report-card">
-            <div className="output-report-icon"><Eye size={22} /></div>
-            <span className="output-report-type">VISUAL ANALYSIS</span>
-            <h3>Visual combined report</h3>
-            <p>A second supplied report with visual analysis. The source file is preserved and assembled in the browser from its original text segments.</p>
-            <a href="/reports/combined-eeg-et-visual-report.html" target="_blank" rel="noreferrer">Open original report <ExternalLink size={16} /></a>
-          </article>
-        </div>
-        <div className="output-data-strip">
-          <div className="output-data-icon"><Download size={19} /></div>
-          <div>
-            <strong>Raw assessment data</strong>
-            <p>Download the supplied CSV export for a closer look at the recorded session data.</p>
-          </div>
-          <a href="/reports/assessment-data.csv" download>Download CSV <ArrowRight size={16} /></a>
-        </div>
-        <p className="outputs-integrity-note">
-          These are original sample files supplied by the NeuroChallenge team. Report contents are
-          not rewritten for this website; participant and session details remain as present in the
-          source files.
-        </p>
-      </div>
-    </section>
-  )
+  return <ReportExplorer />
 }
 
 function Applications() {
@@ -480,10 +435,10 @@ function App() {
       <main>
         <Hero />
         <IntroStrip />
-        <Platform />
-        <HeatmapDemo />
-        <Outputs />
         <Workflow />
+        <Outputs />
+        <HeatmapDemo />
+        <Platform />
         <Applications />
         <Compatibility />
         <FAQ />
