@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 170" role="img" aria-labelledby="title">
+  <title id="title">NeuroChallenge — The brain is all</title>
+  <g fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 64c18 0 22-13 30-28 7 15 13 28 28 28s21-13 29-28c7 15 12 28 28 28"/>
+    <path d="M24 64c18 0 22 13 30 28 7-15 13-28 28-28s21 13 29 28c7-15 12-28 28-28"/>
+    <circle cx="82" cy="64" r="13"/>
+    <path d="M365 27c12 0 15-8 20-18 5 10 9 18 20 18s15-8 20-18c5 10 8 18 20 18"/>
+    <path d="M365 27c12 0 15 8 20 18 5-10 9-18 20-18s15 8 20 18c5-10 8-18 20-18"/>
+    <circle cx="405" cy="27" r="9"/>
+    <path d="M143 91H397"/>
+  </g>
+  <path d="M139 82 175 22c8-13 19-17 32-17h34l-31 56c-5 9-1 16 10 16h30c12 0 19-5 26-17l25-43h76l-14 25h-54l-22 38c-9 16-22 24-43 24h-36c-28 0-40-18-26-42l17-29h-10c-5 0-8 2-11 7l-27 42z" fill="#f39200"/>
+  <text x="146" y="126" font-family="Arial, sans-serif" font-size="31" letter-spacing="1.1" fill="#303030">Neuro<tspan fill="#f39200">c</tspan>hallenge</text>
+  <text x="147" y="157" font-family="Arial, sans-serif" font-size="23" letter-spacing="1.8" fill="#303030">The brain is all...</text>
+</svg>
