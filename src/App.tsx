@@ -387,13 +387,11 @@ function Contact() {
 
     setFormStatus('submitting')
     const formData = new FormData(form)
-    const payload = Object.fromEntries(formData.entries())
-
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: JSON.stringify(payload),
+        body: formData,
       })
 
       if (!response.ok) throw new Error('Form submission failed')
