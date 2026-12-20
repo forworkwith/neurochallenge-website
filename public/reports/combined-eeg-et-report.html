@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Combined EEG + Eye Tracking Report · NeuroChallenge</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#142b3c;background:#f5f8fa}
+*{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px}
+main{width:min(560px,100%);padding:32px;border:1px solid #dfe8ee;border-radius:20px;background:#fff;box-shadow:0 20px 70px #163a5012}
+.mark{width:42px;height:4px;border-radius:4px;background:#ed8a24;margin-bottom:24px}
+h1{font-size:22px;margin:0 0 10px}p{color:#657786;line-height:1.7;font-size:14px}
+.track{height:7px;background:#edf1f4;border-radius:9px;overflow:hidden;margin:22px 0 10px}
+.track span{display:block;width:0;height:100%;background:#e98a22;transition:width .2s}
+#status{font-size:12px;color:#637687}a{color:#07558a}
+</style></head>
+<body><main><div class="mark"></div><h1>Combined EEG + Eye Tracking Report</h1>
+<p>This original report is being assembled from its unchanged source segments. Please keep this tab open while it loads.</p>
+<div class="track"><span id="progress"></span></div><div id="status" role="status" aria-live="polite">Preparing report…</div>
+</main><script>
+(async()=>{
+ const total=10;const parts=[];
+ try{
+  for(let i=0;i<total;i++){
+   const response=await fetch('/report-parts/combined-eeg-et/part-'+String(i).padStart(3,'0')+'.txt');
+   if(!response.ok)throw new Error('Could not load report segment '+(i+1));
+   parts.push(await response.text());
+   document.getElementById('progress').style.width=((i+1)/total*100)+'%';
+   document.getElementById('status').textContent='Loading original report: '+(i+1)+' of '+total+' parts';
+  }
+  const blob=new Blob(parts,{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  document.getElementById('status').textContent='Opening report…';
+  location.replace(url);
+ }catch(error){
+  document.getElementById('status').textContent=error.message+'. Please reload the page or contact the site team.';
+ }
+})();
+</script></body></html>
