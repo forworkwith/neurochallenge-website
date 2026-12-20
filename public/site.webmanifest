@@ -1,0 +1,18 @@
+{
+  "name": "NeuroChallenge",
+  "short_name": "NeuroChallenge",
+  "description": "Cognitive and behavioral analytics for research teams.",
+  "lang": "en",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#063b65",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
