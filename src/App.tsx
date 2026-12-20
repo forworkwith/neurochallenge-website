@@ -11,7 +11,6 @@ import {
   Layers3,
   Menu,
   Monitor,
-  MousePointer2,
   X,
 } from 'lucide-react'
 import './App.css'
@@ -509,7 +508,6 @@ function App() {
         <Outputs />
         <Workflow />
         <Applications />
-        <Evidence />
         <Compatibility />
         <FAQ />
         <Contact />
