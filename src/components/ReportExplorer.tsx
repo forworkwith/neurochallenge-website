@@ -7,7 +7,7 @@ const reports = [
     id: 'eeg', number: '01', type: 'EEG ASSESSMENT', title: 'EEG assessment report',
     description: 'An individual EEG session report with assessment context, score summaries, attention stability, meditation depth, time-series charts, emotion distribution, valence–arousal coupling and analytical notes.',
     src: '/reports/eeg-assessment-report.html',
-    metrics: [['Attention', '57.39'], ['Meditation', '45.68'], ['Valence', '66.13'], ['Arousal', '40.92']],
+    metrics: [['Attention', '57.395'], ['Meditation', '45.684'], ['Valence', '66.132'], ['Arousal', '40.921']],
     highlights: ['EEG score summary', 'Attention & meditation trends', 'Emotion distribution', 'AI-assisted analytical notes'],
   },
   {
@@ -74,7 +74,7 @@ export default function ReportExplorer() {
             <div className="report-viewer-toolbar">
               <div className="report-viewer-title">
                 <span className="report-viewer-status" />
-                <div><span>LIVE REPORT PREVIEW</span><strong>{active.title}</strong></div>
+                <div><span>INTERACTIVE REPORT PREVIEW</span><strong>{active.title}</strong></div>
               </div>
               <a className="report-open-link" href={active.src} target="_blank" rel="noreferrer">Open full report <ExternalLink size={15} /></a>
             </div>
