@@ -43,9 +43,9 @@ export default function ReportExplorer() {
           <div>
             <span className="section-eyebrow">EXPLORE REAL OUTPUTS</span>
             <h2>See what a NeuroChallenge session can produce.</h2>
-            <p>Explore the original sample reports. Switch between report types, inspect each report here, or open the complete source in a separate tab.</p>
+            <p>Browse original, session-specific report examples supplied for this product demo. Select a report to inspect its structure and outputs; open the full sample in a separate tab.</p>
           </div>
-          <div className="report-explorer-proof"><span className="report-proof-dot" />Original supplied reports</div>
+          <div className="report-explorer-proof"><span className="report-proof-dot" />Original sample reports · session-specific</div>
         </div>
 
         <div className="report-explorer">
@@ -82,7 +82,7 @@ export default function ReportExplorer() {
               <iframe key={active.id} src={active.src} title={active.title + ' — original NeuroChallenge sample'} loading="lazy" referrerPolicy="no-referrer" />
             </div>
             <div className="report-viewer-meta">
-              <span><FileText size={14} /> Original HTML report</span>
+              <span><FileText size={14} /> Original sample HTML</span>
               <span><span className="report-proof-dot" /> Source content preserved</span>
             </div>
           </div>
