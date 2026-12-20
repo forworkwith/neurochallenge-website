@@ -386,29 +386,6 @@ function Applications() {
   )
 }
 
-function Evidence() {
-  return (
-    <section className="section evidence-section">
-      <div className="container evidence-card">
-        <div className="evidence-copy">
-          <span className="section-eyebrow">A PRACTICAL RESEARCH EXAMPLE</span>
-          <h2>Compare concepts with more than opinions.</h2>
-          <p>For packaging and communication studies, researchers can examine where attention is directed and review available EEG-derived indicators alongside the study context.</p>
-          <a className="button button-light" href="#contact">Discuss your study <ArrowRight size={17} /></a>
-        </div>
-        <div className="evidence-visual">
-          <div className="evidence-orbit orbit-one" />
-          <div className="evidence-orbit orbit-two" />
-          <div className="evidence-center"><BrainCircuit size={45} strokeWidth={1.2} /><span>RESEARCH<br />IN CONTEXT</span></div>
-          <div className="evidence-label label-a">Attention</div>
-          <div className="evidence-label label-b">EEG indicators</div>
-          <div className="evidence-label label-c">Study design</div>
-        </div>
-      </div>
-      <div className="container evidence-disclaimer">Study examples and customer results will be published only after technical and client approval.</div>
-    </section>
-  )
-}
 
 function Compatibility() {
   return (
