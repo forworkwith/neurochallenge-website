@@ -325,8 +325,9 @@
 .output-data-strip p { margin: 3px 0 0; color: var(--color-text-muted); font-size: 10px; line-height: 1.6; }
 .output-data-strip > a { margin-left: auto; white-space: nowrap; }
 .outputs-integrity-note { margin: 17px 0 0; color: #8997a2; font-size: 10px; line-height: 1.7; }
-.brand { width: 174px; }
-.brand img, .footer-brand img { display: block; width: 100%; height: auto; object-fit: contain; }
+.brand { width: 126px; height: 74px; }
+.brand img { display: block; width: 100%; max-height: 74px; height: auto; object-fit: contain; }
+.footer-brand img { display: block; width: 100%; height: auto; object-fit: contain; }
 .footer-brand { width: 174px; padding: 4px; background: #fff; }
 @media (max-width: 1024px) {
   .heatmap-layout { gap: 38px; }
