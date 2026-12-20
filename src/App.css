@@ -393,3 +393,11 @@
   .product-visual-caption { flex-wrap: wrap; font-size: 9px; }
   .outputs-section, .heatmap-section, .workflow-section, .platform-section { padding-block: 68px; }
 }
+
+
+/* Phase 3 — demo request form states */
+.contact-form button:disabled { cursor: wait; opacity: .7; transform: none; }
+.form-honeypot { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.form-status { min-height: 18px; margin: 0; font-size: 11px; line-height: 1.6; }
+.form-status-success { color: #237a57; }
+.form-status-error, .form-status-not-configured { color: #a45b16; }
