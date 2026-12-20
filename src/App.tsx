@@ -5,6 +5,9 @@ import {
   BrainCircuit,
   CheckCircle2,
   Eye,
+  FileText,
+  Download,
+  ExternalLink,
   Layers3,
   Menu,
   Monitor,
@@ -120,7 +123,7 @@ function Header() {
     <header className="site-header">
       <div className="container nav-wrap">
         <a className="brand" href="#home" aria-label="NeuroChallenge home" onClick={closeMenu}>
-          <img src="/neurochallenge-logo.svg" alt="NeuroChallenge — The brain is all" />
+          <img src="/assets/neurochallenge-logo.webp" alt="NeuroChallenge — The brain is all" />
         </a>
 
         <button
@@ -137,6 +140,7 @@ function Header() {
           <a href="#platform" onClick={closeMenu}>Platform</a>
           <a href="#workflow" onClick={closeMenu}>How it works</a>
           <a href="#applications" onClick={closeMenu}>Applications</a>
+          <a href="#outputs" onClick={closeMenu}>Sample outputs</a>
           <a href="#faq" onClick={closeMenu}>FAQ</a>
           <a className="nav-cta" href="#contact" onClick={closeMenu}>
             Request a demo <ArrowRight size={16} />
@@ -149,54 +153,19 @@ function Header() {
 
 function HeroVisual() {
   return (
-    <div className="visual-shell" aria-label="Illustrative platform interface preview">
-      <div className="visual-glow" />
-      <div className="dashboard-window">
-        <div className="dashboard-topbar">
-          <div className="window-dots"><i /><i /><i /></div>
-          <span>SESSION OVERVIEW</span>
-          <span className="live-indicator"><b /> Study preview</span>
+    <div className="hero-product-visual">
+      <div className="product-visual-frame">
+        <div className="product-visual-topbar">
+          <span className="product-window-mark" />
+          <span>NEUROCHALLENGE · BRAIN CHALLENGE</span>
+          <span className="product-live-tag">REAL PRODUCT SCREEN</span>
         </div>
-        <div className="dashboard-content">
-          <div className="dashboard-heading">
-            <div>
-              <span className="eyebrow">RESEARCH WORKSPACE</span>
-              <h3>Visual attention</h3>
-            </div>
-            <span className="session-chip">Illustrative UI</span>
-          </div>
-          <div className="dashboard-grid">
-            <div className="attention-panel">
-              <div className="panel-label"><Eye size={14} /> Gaze visualization</div>
-              <div className="attention-image">
-                <div className="attention-target target-one" />
-                <div className="attention-target target-two" />
-                <div className="attention-target target-three" />
-                <div className="attention-crosshair" />
-                <div className="attention-lines" />
-              </div>
-              <div className="legend"><span /> Visual focus area <span /> Gaze path</div>
-            </div>
-            <div className="signal-panel">
-              <div className="panel-label"><Activity size={14} /> EEG signal</div>
-              <div className="signal-chart">
-                <svg viewBox="0 0 250 110" role="img" aria-label="Decorative signal waveform">
-                  <path className="chart-grid" d="M0 22H250 M0 55H250 M0 88H250" />
-                  <path className="signal-line" d="M0 58 L10 54 L18 61 L27 45 L35 67 L44 52 L53 55 L62 29 L70 79 L78 48 L87 56 L96 52 L105 60 L114 35 L123 72 L132 48 L141 55 L150 51 L159 60 L168 23 L177 82 L186 49 L195 56 L204 44 L213 63 L222 37 L231 59 L240 51 L250 55" />
-                </svg>
-              </div>
-              <div className="signal-meta"><span>Session trace</span><strong>EEG</strong></div>
-            </div>
-          </div>
-          <div className="dashboard-footer">
-            <div><span className="footer-icon"><Layers3 size={15} /></span><span>Session outputs</span></div>
-            <div className="output-pills"><span>Heatmaps</span><span>Playback</span><span>CSV</span></div>
-          </div>
-        </div>
+        <img src="/assets/brain-challenge-dashboard.webp" alt="Original NeuroChallenge Brain Challenge dashboard showing attention and relaxation indicators, a raw EEG waveform, EEG frequency-band power and packaging stimuli." fetchPriority="high" />
       </div>
-      <div className="floating-note note-top"><span className="note-icon"><MousePointer2 size={15} /></span><span><b>Visual attention</b><small>Gaze review</small></span></div>
-      <div className="floating-note note-bottom"><span className="note-icon note-orange"><BrainCircuit size={16} /></span><span><b>Research insights</b><small>AI-assisted reports</small></span></div>
-      <p className="visual-disclaimer">Illustrative interface concept — not a product screenshot.</p>
+      <div className="product-visual-caption">
+        <span><i /> Actual software interface</span>
+        <span>EEG session · visual stimulus · signal view</span>
+      </div>
     </div>
   )
 }
@@ -215,11 +184,11 @@ function Hero() {
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#contact">Request a demo <ArrowRight size={18} /></a>
-            <a className="button button-ghost" href="#platform">Explore the platform</a>
+            <a className="button button-ghost" href="#outputs">Explore sample outputs</a>
           </div>
           <div className="hero-proof">
-            <span><CheckCircle2 size={16} /> Research-oriented workflow</span>
-            <span><CheckCircle2 size={16} /> EEG + webcam gaze capture</span>
+            <span><CheckCircle2 size={16} /> EEG-based session indicators</span>
+            <span><CheckCircle2 size={16} /> Webcam-based visual attention</span>
           </div>
         </div>
         <HeroVisual />
