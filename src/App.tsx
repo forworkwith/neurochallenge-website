@@ -373,18 +373,36 @@ function FAQ() {
 }
 
 function Contact() {
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error' | 'not-configured'>('idle')
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const formData = new FormData(event.currentTarget)
-    const name = String(formData.get('name') ?? '')
-    const email = String(formData.get('email') ?? '')
-    const organization = String(formData.get('organization') ?? '')
-    const goal = String(formData.get('goal') ?? '')
-    const subject = encodeURIComponent('NeuroChallenge demo request')
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nOrganization: ${organization}\n\nWhat I would like to explore:\n${goal}`,
-    )
-    window.location.href = `mailto:info@neurochallenge.ir?subject=${subject}&body=${body}`
+    const form = event.currentTarget
+    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT
+
+    if (!endpoint) {
+      setFormStatus('not-configured')
+      return
+    }
+
+    setFormStatus('submitting')
+    const formData = new FormData(form)
+    const payload = Object.fromEntries(formData.entries())
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      })
+
+      if (!response.ok) throw new Error('Form submission failed')
+
+      form.reset()
+      setFormStatus('success')
+    } catch {
+      setFormStatus('error')
+    }
   }
 
   return (
@@ -403,8 +421,17 @@ function Contact() {
           </div>
           <label>Organization<input name="organization" autoComplete="organization" placeholder="Company or institution" /></label>
           <label>What would you like to study?<textarea name="goal" rows={4} required placeholder="Tell us briefly about your research question..." /></label>
-          <button className="button button-primary form-submit" type="submit">Prepare demo request <ArrowRight size={17} /></button>
-          <p className="form-note">This opens your email application with the request pre-filled. Nothing is sent automatically.</p>
+          <label className="form-honeypot" aria-hidden="true">Leave this field empty<input name="_gotcha" tabIndex={-1} autoComplete="off" /></label>
+          <button className="button button-primary form-submit" type="submit" disabled={formStatus === 'submitting'}>
+            {formStatus === 'submitting' ? 'Sending request…' : 'Request a demo'}
+            <ArrowRight size={17} />
+          </button>
+          <p className="form-note">Your details will be sent securely through our form provider when the form is connected.</p>
+          <p className={`form-status form-status-${formStatus}`} role="status" aria-live="polite">
+            {formStatus === 'success' && 'Thank you. Your demo request has been submitted.'}
+            {formStatus === 'error' && 'We could not submit your request. Please try again or email info@neurochallenge.ir.'}
+            {formStatus === 'not-configured' && 'The demo form is not connected yet. Please email info@neurochallenge.ir for now.'}
+          </p>
         </form>
       </div>
     </section>
