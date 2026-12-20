@@ -29,5 +29,8 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      - name: Run website QA smoke checks
+        run: npm test
+
       - name: Build for production
         run: npm run build
