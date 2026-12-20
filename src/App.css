@@ -315,14 +315,14 @@
 .output-report-icon { display: grid; width: 43px; height: 43px; place-items: center; margin-bottom: 20px; border-radius: 10px; color: var(--color-primary); background: #eaf2f8; }
 .output-report-type { margin-bottom: 9px; color: var(--color-accent-strong); font-size: 8px; font-weight: 900; letter-spacing: .13em; }
 .output-report-card h3 { margin-bottom: 11px; color: var(--color-text); font-size: 18px; }
-.output-report-card p { margin-bottom: 22px; color: var(--color-muted); font-size: 12px; line-height: 1.85; }
+.output-report-card p { margin-bottom: 22px; color: var(--color-text-muted); font-size: 12px; line-height: 1.85; }
 .output-report-card a, .output-data-strip > a { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: var(--color-primary); font-size: 11px; font-weight: 800; }
 .output-report-card a:hover, .output-data-strip > a:hover { color: var(--color-accent-strong); }
 .output-data-strip { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 17px 20px; border: 1px solid var(--color-border); border-radius: 11px; background: #f8fafc; }
 .output-data-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 9px; color: var(--color-primary); background: #e7f0f7; }
 .output-data-strip > div:nth-child(2) { min-width: 0; }
 .output-data-strip strong { color: var(--color-text); font-size: 12px; }
-.output-data-strip p { margin: 3px 0 0; color: var(--color-muted); font-size: 10px; line-height: 1.6; }
+.output-data-strip p { margin: 3px 0 0; color: var(--color-text-muted); font-size: 10px; line-height: 1.6; }
 .output-data-strip > a { margin-left: auto; white-space: nowrap; }
 .outputs-integrity-note { margin: 17px 0 0; color: #8997a2; font-size: 10px; line-height: 1.7; }
 .brand { width: 174px; }
@@ -345,4 +345,10 @@
   .output-data-strip { align-items: flex-start; flex-wrap: wrap; }
   .output-data-strip > a { margin-left: 52px; }
   .video-card-heading { padding-inline: 11px; font-size: 7px; }
+}
+
+/* Accessibility and motion preferences */
+:focus-visible { outline: 3px solid #f3a13b; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
