@@ -1,75 +1,57 @@
-# React + TypeScript + Vite
+# NeuroChallenge Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An English-language product website for the NeuroChallenge cognitive and behavioral analytics platform.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- TypeScript
+- Vite
+- Tailwind CSS v4
+- Lucide React
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Requirements: Node.js 22 or later and npm.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Quality checks
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run lint
+npm run build
 ```
+
+GitHub Actions runs both checks on pushes to `main` and pull requests targeting `main`.
+
+## Project structure
+
+- `src/App.tsx` — homepage sections and interactions
+- `src/App.css` — component and responsive layout styles
+- `src/styles/tokens.css` — design tokens
+- `src/styles/typography.css` — type system
+- `src/styles/global.css` — global styles
+- `public/` — public brand and browser assets
+
+## Product-content safeguards
+
+This site is a product-focused demo, not a catalogue of every NeuroChallenge product or service.
+
+- Describe only the currently supported single-channel EEG setup and webcam-based gaze capture with calibration.
+- Do not imply EEG and eye-tracking synchronization unless the engineering team confirms it.
+- Treat AI-assisted reporting as an available output, without inventing model capabilities or validated outcomes.
+- Do not make clinical diagnostic, hiring suitability or treatment-effect claims.
+- The dashboard in the hero is explicitly an illustrative interface concept, not a screenshot of the current application.
+- Customer names, logos, study data and case-study claims require approval before publication.
+
+## Before public launch
+
+1. Replace the provisional logo artwork with the approved original brand asset.
+2. Replace the illustrative dashboard with approved product screenshots.
+3. Confirm device compatibility and technical descriptions with the product/engineering team.
+4. Confirm the public contact address and connect the demo form to an approved submission workflow.
+5. Set the production domain, canonical URL, sitemap and analytics/privacy configuration.
