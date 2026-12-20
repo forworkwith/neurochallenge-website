@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Activity, ArrowRight, Download, ExternalLink, Eye, FileText, Layers3 } from 'lucide-react'
+import { Activity, ArrowRight, ExternalLink, Eye, FileText, Layers3 } from 'lucide-react'
 import './ReportExplorer.css'
 
 const reports = [
@@ -8,18 +8,18 @@ const reports = [
     description: 'An individual EEG session report with assessment context, score summaries, attention stability, meditation depth, time-series charts, emotion distribution, valence–arousal coupling and analytical notes.',
     src: '/reports/eeg-assessment-report.html',
     metrics: [['Attention', '57.395'], ['Meditation', '45.684'], ['Valence', '66.132'], ['Arousal', '40.921']],
-    highlights: ['EEG score summary', 'Attention & meditation trends', 'Emotion distribution', 'AI-assisted analytical notes'],
+    highlights: ['EEG score summary', 'Attention & meditation trends', 'Emotion distribution', 'Interpretive session notes'],
   },
   {
     id: 'combined', number: '02', type: 'COMBINED EEG + EYE TRACKING', title: 'Combined session report',
-    description: 'A combined assessment example with EEG-derived indicators and visual-attention outputs, including a gaze-path animation, visual attention map and written interpretation with limitations.',
+    description: 'A combined report example showing EEG-derived indicators alongside visual-attention outputs, including a gaze-path animation, visual attention map and written interpretation. The combined format does not, by itself, establish synchronized capture.',
     src: '/reports/combined-eeg-et-report.html',
     metrics: [['Attention', '57.83'], ['Valence', '57.13'], ['Arousal', '46.52'], ['Meditation', '35.52']],
     highlights: ['EEG-derived indicators', 'Gaze-path animation', 'Visual attention map', 'Interpretation & limitations'],
   },
   {
     id: 'visual', number: '03', type: 'VISUAL COMBINED ANALYSIS', title: 'Visual combined report',
-    description: 'A second combined report example with its own session narrative, focus and emotional indicators, gaze-path animation, visual attention map and analysis of the viewing trajectory.',
+    description: 'A second combined report example with its own session narrative, focus and emotional indicators, gaze-path animation, visual attention map and viewing-trajectory analysis. The report format should not be read as confirmation of synchronized EEG and gaze recording.',
     src: '/reports/combined-eeg-et-visual-report.html',
     metrics: [['Focus', '54.17'], ['Calmness', '34.17'], ['Valence', '62.50'], ['Arousal', '43.50']],
     highlights: ['Session summary', 'Cognitive & emotional indicators', 'Gaze-path animation', 'Heatmap & trajectory analysis'],
@@ -108,8 +108,8 @@ export default function ReportExplorer() {
         </div>
 
         <div className="report-explorer-footer">
-          <p>Values are reproduced from the selected individual session report. They are session-specific examples—not population benchmarks, clinical measurements or evidence of purchase intent. Interpretations and limitations are presented in each original report.</p>
-          <a href="/reports/assessment-data.csv" download><Download size={15} />Download sample CSV</a>
+          <p>Values are reproduced from the selected individual session report. They are session-specific examples—not population benchmarks, clinical measurements or evidence of purchase intent. A combined report format does not confirm synchronized recording. Interpretations depend on the study context and the limitations described in each report.</p>
+          <a href="#contact">Discuss your research setup <ArrowRight size={15} /></a>
         </div>
       </div>
     </section>
