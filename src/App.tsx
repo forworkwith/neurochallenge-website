@@ -427,8 +427,9 @@ function Footer() {
 function App() {
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Header />
-      <main>
+      <main id="main-content">
         <Hero />
         <IntroStrip />
         <Workflow />
